@@ -17,7 +17,7 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
-// --- RUTAS PROTEGIDAS (AUTH) ---
+// --- RUTAS PROTEGIDAS POR AUTENTICACIÓN ---
 Route::middleware('auth')->group(function () {
 
     // Perfil de Usuario
@@ -25,18 +25,26 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Inventario de Productos
+    // Gestión de Productos (CRUD completo)
     Route::resource('productos', ProductoController::class);
     Route::post('/productos/{id}/vender', [ProductoController::class, 'vender'])->name('productos.vender');
 
-    // Gestión de Ventas
-    Route::get('/ventas', [VentaController::class, 'index'])->name('ventas.index');
-    Route::get('/ventas/pdf', [VentaController::class, 'descargarPDF'])->name('ventas.pdf');
+    // Gestión de Ventas (CRUD completo)
+    Route::resource('ventas', VentaController::class);
 
-    // Ruta de eliminación (Si usas el middleware 'role:admin' asegúrate de tenerlo configurado)
-    Route::delete('/ventas/{venta}', [VentaController::class, 'destroy'])
-        ->name('ventas.destroy');
-        // ->middleware('role:admin'); // Descomenta esta línea si ya tienes el middleware de roles
+    // Reporte PDF
+    Route::get('/reporte-ventas-pdf', [VentaController::class, 'descargarPDF'])->name('ventas.pdf');
+
 });
 
+// --- AUTENTICACIÓN ---
 require __DIR__.'/auth.php';
+
+// --- DESACTIVAR REGISTRO PÚBLICO ---
+// Al poner estas rutas al final, "anulamos" las que vienen dentro de auth.php
+Route::get('/register', function() {
+    return redirect('/login');
+});
+Route::post('/register', function() {
+    return redirect('/login');
+});

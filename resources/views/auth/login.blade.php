@@ -39,10 +39,7 @@
                     Iniciar Sesión
                 </button>
 
-                <p class="mt-4 text-sm text-gray-400 text-center">
-                    ¿No tienes cuenta?
-                    <a href="{{ route('register') }}" class="text-indigo-400 hover:text-indigo-200 font-semibold">Regístrate</a>
-                </p>
+                {{-- El enlace de registro ha sido eliminado para evitar errores de ruta --}}
             </form>
         </div>
 
